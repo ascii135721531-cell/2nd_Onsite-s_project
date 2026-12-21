@@ -3,13 +3,22 @@
 <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Noir Dine | Fine Restaurant</title>
+    <title>Noir Dine | Charcoal Grill &amp; Wood-Fired Pizza, Cairo</title>
+    <meta name="description" content="Noir Dine is a late-night grill room in Shubra El-Kheima, Cairo: charcoal grill, wood-fired pizza and a brunch that runs late. Open daily until 2am." />
+    <meta name="theme-color" content="#0d0d0d" />
+    <meta property="og:title" content="Noir Dine | Charcoal Grill &amp; Wood-Fired Pizza, Cairo" />
+    <meta property="og:description" content="Charcoal grill, wood-fired pizza and a brunch that runs late, in Shubra El-Kheima, Cairo." />
+    <meta property="og:type" content="restaurant" />
+    <link rel="icon" href="images/icons.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="styled.css" />
 </head>
 <body>
 
 <nav>
-    <h1>Noir Dine</h1>
+    <a class="brand" href="#home">Noir Dine</a>
     <ul>
         <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
@@ -20,9 +29,21 @@
 </nav>
 
 <header id="home">
-    <h2>Welcome to <span class="highlight">Noir Dine</span></h2>
-    <p>Where flavor meets elegance in the heart of the night</p>
-    <a href="#menu" class="btn">Explore Menu</a>
+    <div class="hero-bg" aria-hidden="true">
+        <canvas id="tableware"></canvas>
+        <div class="dish-layer dish-layer--a" data-depth="0.85">
+            <img src="images/pizza.webp" alt="" loading="lazy" />
+        </div>
+        <div class="dish-layer dish-layer--b" data-depth="1.5">
+            <img src="images/waffles.webp" alt="" loading="lazy" />
+        </div>
+    </div>
+    <div class="hero-inner">
+        <p class="eyebrow">Shubra El-Kheima · Cairo</p>
+        <h1>Welcome to <span class="highlight">Noir Dine</span></h1>
+        <p class="lead">Where flavour meets elegance in the heart of the night — charcoal grill, wood-fired pizza and a brunch that runs late.</p>
+        <a href="#menu" class="btn">Explore the menu</a>
+    </div>
 </header>
 
 <section id="about">
@@ -33,46 +54,68 @@
     <div class="about">
         <div>
             <p>
-                Noir Dine was founded with a passion for culinary excellence and a
-                love for intimate ambiance. Our chefs blend creativity with tradition,
-                bringing you flavors that linger long after your meal.
+                Noir Dine is a late-night grill room in Shubra El-Kheima. Charcoal,
+                wood fire and a short menu cooked to order: dough proved overnight,
+                chicken brined in buttermilk, beef trimmed and grilled over coals.
             </p>
             <p>
-                Every plate tells a story — crafted with care, precision, and the
-                finest ingredients sourced locally and globally.
+                The room is low-lit and the music stays low. We opened with one idea —
+                a plate should taste like someone cared about it — and the kitchen
+                stays open until two in the morning.
             </p>
         </div>
-        <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=1470&q=80" alt="Restaurant interior" />
+        <img src="images/interior.jpg" alt="The dining room at Noir Dine" />
     </div>
 </section>
 
 <section id="menu">
     <div class="title">
         <h2>Our Menu</h2>
-        <p>Handcrafted Dishes for the Refined Palate</p>
+        <p>Cooked to order, served until midnight</p>
     </div>
     <div class="menu">
-        <div class="menu-item">
-            <img src="images/OIP (1).png" alt="Steak" />
+        <article class="menu-item">
+            <img src="images/pizza.webp" alt="Wood-fired pepperoni pizza" loading="lazy" />
             <div class="menu-info">
-            <h3>food — $28</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Dicta, reprehenderit?.</p>
-        </div>
-    </div>
-    <div class="menu-item">
-        <img src="/images/OIP (2).webp" alt="Pasta" />
-        <div class="menu-info">
-            <h3>food — $22</h3>
-            <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Pariatur, libero.</p>
-        </div>
-    </div>
-    <div class="menu-item">
-        <img src="images/piza.webp" alt="Dessert" />
-        <div class="menu-info">
-            <h3>Pizza — $14</h3>
-            <p>Lorem ipsum dolor sit amet consectetur adipisicing.</p>
-        </div>
-    </div>
+                <h3>Wood-Fired Pepperoni <span class="price">LE 320</span></h3>
+                <p>Dough proved overnight, San Marzano tomato, aged mozzarella and cup-and-char pepperoni.</p>
+            </div>
+        </article>
+        <article class="menu-item">
+            <img src="images/burger.webp" alt="The Noir burger" loading="lazy" />
+            <div class="menu-info">
+                <h3>The Noir Burger <span class="price">LE 285</span></h3>
+                <p>Charcoal-grilled beef, smoked cheddar, caramelised onion, house pickles, brioche bun.</p>
+            </div>
+        </article>
+        <article class="menu-item">
+            <img src="images/tenders.webp" alt="Buttermilk chicken tenders with dip" loading="lazy" />
+            <div class="menu-info">
+                <h3>Buttermilk Chicken Tenders <span class="price">LE 240</span></h3>
+                <p>Buttermilk-brined chicken, smoked paprika crust, honey-mustard dip.</p>
+            </div>
+        </article>
+        <article class="menu-item">
+            <img src="images/wrap.webp" alt="Steak shawarma wrap" loading="lazy" />
+            <div class="menu-info">
+                <h3>Steak Shawarma Wrap <span class="price">LE 210</span></h3>
+                <p>Charcoal beef, tahini, pickled turnip, sumac onions, warm baladi bread.</p>
+            </div>
+        </article>
+        <article class="menu-item">
+            <img src="images/toastie.webp" alt="Three-cheese toastie" loading="lazy" />
+            <div class="menu-info">
+                <h3>Three-Cheese Toastie <span class="price">LE 175</span></h3>
+                <p>Gruyère, cheddar and mozzarella pressed in sourdough with garlic butter.</p>
+            </div>
+        </article>
+        <article class="menu-item">
+            <img src="images/waffles.webp" alt="Buttermilk waffles" loading="lazy" />
+            <div class="menu-info">
+                <h3>Buttermilk Waffles <span class="price">LE 165</span></h3>
+                <p>Whipped butter, date syrup and seasonal berries. Served until 4pm.</p>
+            </div>
+        </article>
     </div>
 </section>
 
@@ -82,35 +125,41 @@
         <p>A glimpse into our world</p>
     </div>
     <div class="gallery">
-        <img src="https://images.unsplash.com/photo-1552566626-52f8b828add9?auto=format&fit=crop&w=800&q=80" alt="Dish 1" />
-        <img src="images/OIP.webp" alt="Dish 2" />
-        <img src="images/OIP (6).webp" alt="Dish 3" />
-        <img src="images/download.webp" alt="Dish 4" />
+        <img src="images/brunch.webp" alt="Saturday brunch spread" loading="lazy" />
+        <img src="images/pancakes.webp" alt="Pancakes with berries" loading="lazy" />
+        <img src="images/chicken.webp" alt="Herb-roasted chicken" loading="lazy" />
+        <img src="images/interior.jpg" alt="The bar at Noir Dine" loading="lazy" />
     </div>
 </section>
 
 <section id="contact">
     <div class="title">
         <h2>Contact Us</h2>
-        <p>Reserve a Table or Ask About Our Menu</p>
+        <p>Reservations and questions</p>
     </div>
     <div class="contact">
         <div class="contact-info">
-            <p><strong>📍</strong> Shubra El-khima, Cairo, Egypt</p>
-            <p><strong>📞</strong> +20 01286326524</p>
-            <p><strong>✉️</strong> contact@noirdine.com</p>
+            <p><strong>📍</strong> Shubra El-Kheima, Cairo, Egypt</p>
+            <p><strong>📞</strong> +20 128 632 6524</p>
+            <p><strong>✉️</strong> reservations@noirdine.com</p>
+            <p><strong>🕘</strong> Open daily, 12:00 – 02:00</p>
         </div>
-        <form>
-            <input type="text" placeholder="Your Name" required />
-            <input type="email" placeholder="Your Email" required />
-            <textarea placeholder="Your Message" rows="5" required></textarea>
-            <button type="submit">Send Message</button>
+        <form id="reserve">
+            <input type="text" name="name" placeholder="Your Name" required />
+            <input type="email" name="email" placeholder="Your Email" required />
+            <textarea name="message" placeholder="Party size, date and time" rows="5" required></textarea>
+            <button type="submit">Request a Table</button>
+            <p class="form-note" id="form-note" role="status" hidden>
+                Thanks — we have your request and will confirm by email.
+            </p>
         </form>
     </div>
 </section>
 
 <footer>
-    © 2025 Noir Dine. All Rights Reserved.
+    © 2026 Noir Dine · Shubra El-Kheima, Cairo
 </footer>
+
+<script type="module" src="hero.js"></script>
 </body>
 </html>
