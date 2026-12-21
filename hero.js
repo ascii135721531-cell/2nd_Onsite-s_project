@@ -86,34 +86,34 @@ async function initTableware() {
   const renderer = new THREE.WebGLRenderer({
     canvas,
     alpha: true,
-    antialias: true,
+    antialias: !smallScreen,
     powerPreference: 'high-performance',
   });
-  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.5));
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, smallScreen ? 1.25 : 1.75));
 
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(38, 1, 0.1, 60);
   camera.position.set(0, 0.35, 6.2);
 
-  scene.add(new THREE.HemisphereLight(0xfff1dd, 0x14100c, 1.1));
+  scene.add(new THREE.HemisphereLight(0xfff1dd, 0x1a140e, 1.25));
   scene.add(new THREE.AmbientLight(0xffe3c4, 0.25));
-  const keyLight = new THREE.PointLight(0xffb46b, 65, 26, 2);
+  const keyLight = new THREE.PointLight(0xffc07a, 115, 30, 2);
   keyLight.position.set(2.6, 3, 3.4);
-  const rimLight = new THREE.PointLight(0x7fc4ff, 48, 26, 2);
+  const rimLight = new THREE.PointLight(0x9fd4ff, 90, 30, 2);
   rimLight.position.set(-3.4, -0.8, 2.2);
-  const fillLight = new THREE.DirectionalLight(0xffffff, 0.45);
+  const fillLight = new THREE.DirectionalLight(0xffffff, 0.8);
   fillLight.position.set(0, 4, 5);
   scene.add(keyLight, rimLight, fillLight);
 
-  const ceramic = new THREE.MeshStandardMaterial({ color: 0x24211d, metalness: 0.45, roughness: 0.38 });
-  const darkCeramic = new THREE.MeshStandardMaterial({ color: 0x1b1917, metalness: 0.5, roughness: 0.3 });
+  const ceramic = new THREE.MeshStandardMaterial({ color: 0xc4b79f, metalness: 0.06, roughness: 0.34 });
+  const darkCeramic = new THREE.MeshStandardMaterial({ color: 0x6d5a42, metalness: 0.25, roughness: 0.32 });
   const gold = new THREE.MeshStandardMaterial({ color: 0xd4af37, metalness: 1, roughness: 0.28 });
   const glassMaterial = new THREE.MeshPhysicalMaterial({
-    color: 0x9fb0c2,
-    metalness: 0.4,
-    roughness: 0.06,
+    color: 0xcfe0ee,
+    metalness: 0.3,
+    roughness: 0.05,
     transparent: true,
-    opacity: 0.26,
+    opacity: 0.34,
     side: THREE.DoubleSide,
   });
   const rimMaterial = new THREE.MeshStandardMaterial({
@@ -178,14 +178,49 @@ async function initTableware() {
 
   scene.add(plate, bowl, glass);
 
+  const layout = { portrait: false };
+
+  function place() {
+    plate.userData.baseY = layout.portrait ? -2.15 : -1.05;
+    bowl.userData.baseY = layout.portrait ? 1.75 : 1.0;
+    glass.userData.baseY = layout.portrait ? -0.95 : -1.15;
+    if (layout.portrait) {
+      camera.fov = 52;
+      camera.position.z = 8.8;
+      plate.scale.setScalar(0.72);
+      plate.position.set(-1.58, -2.15, 0.2);
+      bowl.scale.setScalar(0.78);
+      bowl.position.set(1.45, 1.75, -0.8);
+      glass.scale.setScalar(0.95);
+      glass.position.set(1.62, -0.95, 0.6);
+    } else {
+      camera.fov = 38;
+      camera.position.z = 6.2;
+      plate.scale.setScalar(0.86);
+      plate.position.set(-2.45, -1.05, 0.1);
+      bowl.scale.setScalar(0.95);
+      bowl.position.set(2.2, 1.0, -0.9);
+      glass.scale.setScalar(1.15);
+      glass.position.set(2.05, -1.15, 0.7);
+    }
+    camera.updateProjectionMatrix();
+  }
+
   function resize() {
     const rect = canvas.getBoundingClientRect();
     const width = Math.max(1, rect.width);
     const height = Math.max(1, rect.height);
     renderer.setSize(width, height, false);
     camera.aspect = width / height;
+    const portrait = width / height < 0.9;
+    if (portrait !== layout.portrait) {
+      layout.portrait = portrait;
+      place();
+    }
     camera.updateProjectionMatrix();
   }
+  layout.portrait = window.innerWidth / Math.max(1, window.innerHeight) < 0.9;
+  place();
   resize();
   if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
   else window.addEventListener('resize', resize);
@@ -215,18 +250,18 @@ async function initTableware() {
 
     const t = clock.getElapsedTime();
     plate.rotation.y += 0.0022;
-    plate.position.y = -0.62 + Math.sin(t * 0.5) * 0.05;
+    plate.position.y = plate.userData.baseY + Math.sin(t * 0.5) * 0.06;
     bowl.rotation.y -= 0.0018;
-    bowl.position.y = 0.82 + Math.sin(t * 0.42 + 1.4) * 0.06;
+    bowl.position.y = bowl.userData.baseY + Math.sin(t * 0.42 + 1.4) * 0.07;
     glass.rotation.y += 0.0026;
-    glass.position.y = -1.02 + Math.sin(t * 0.36 + 2.2) * 0.05;
+    glass.position.y = glass.userData.baseY + Math.sin(t * 0.36 + 2.2) * 0.06;
 
     camera.position.x += (pointer.x * 0.5 - camera.position.x) * 0.05;
     camera.position.y += (0.35 - pointer.y * 0.32 - camera.position.y) * 0.05;
     camera.lookAt(0, 0, 0);
 
     const fade = Math.max(0, 1 - scrollState.p * 1.3);
-    canvas.style.opacity = String(0.25 + 0.6 * fade);
+    canvas.style.opacity = String(0.55 + 0.45 * fade);
     renderer.render(scene, camera);
   }
 
@@ -239,7 +274,6 @@ async function initTableware() {
 }
 
 const start = () => {
-  if (smallScreen) return;
   initTableware().catch(() => {
     if (canvas) canvas.classList.remove('ready');
   });
