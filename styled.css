@@ -153,6 +153,22 @@ header {
   z-index: 2;
 }
 
+.hero-note {
+  display: block;
+  width: fit-content;
+  margin: 26px auto 0;
+  padding: 8px 16px;
+  border: 1px solid rgba(212, 175, 55, 0.22);
+  border-radius: 999px;
+  background: rgba(8, 8, 8, 0.72);
+  backdrop-filter: blur(6px);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #b9b1a2;
+  max-width: 100%;
+  line-height: 1.5;
+}
+
 .eyebrow {
   font-size: 0.72rem;
   letter-spacing: 0.28em;
@@ -378,6 +394,32 @@ button:hover {
 .form-note {
   color: #d4af37;
   font-size: 0.9rem;
+}
+
+.form-hint {
+  font-size: 0.78rem;
+  color: #8d877c;
+  line-height: 1.5;
+  margin-top: -4px;
+}
+
+.contact-info .label {
+  display: inline-block;
+  min-width: 74px;
+  margin-right: 10px;
+  font-size: 0.7rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d4af37;
+  opacity: 0.85;
+}
+
+.demo-note {
+  font-size: 0.8rem;
+  color: #8d877c;
+  line-height: 1.6;
+  max-width: 34ch;
+  margin-top: 4px;
 }
 
 /* ---------- footer ---------- */
